@@ -15,13 +15,13 @@ Lo que vas a hacer a partir de este punto se conoce principalmente como Infrastr
 
 En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propio:
 
-**1)** Preparación de plantilla base (Golden Image con Cloud-Init): crear una máquina virtual base lista para clonarse e inyectar red, usuarios y llaves SSH al arrancar.
+**1) Preparación de plantilla base (Golden Image con Cloud-Init):** crear una VM base lista para clonarse e inyectar red, usuarios y llaves SSH al arrancar.
 
-**2)** Aprovisionamiento declarativo (Terraform / OpenTofu): crear, modificar y destruir máquinas virtuales y recursos en Proxmox a partir de código declarativo.
+**2) Aprovisionamiento declarativo (Terraform / OpenTofu):**  crear, modificar y destruir VM y recursos en Proxmox a partir de código declarativo.
 
-**3)** Gestión de configuración (Ansible): configurar los sistemas operativos, paquetes, seguridad y servicios (como Docker o K3s) de forma repetible e idempotente.
+**3) Gestión de configuración (Ansible):** configurar los sistemas operativos, paquetes, seguridad y servicios (como Docker o K3s) de forma repetible e idempotente.
 
-**4)** Orquestación de infraestructura: coordinar todo el ciclo de vida de los nodos y cargas de trabajo desde una definición reproducible.
+**4)  Orquestación de infraestructura:** coordinar todo el ciclo de vida de los nodos y cargas de trabajo desde una definición reproducible.
 
 ## TOPOLOGY
 
