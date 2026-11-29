@@ -27,7 +27,7 @@ En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propi
 
 ![Cluster](images/top.svg)
 
-![Cluster](images/Topologiacluster.jpg)
+
 
 ## 2. IMPLEMENTATION:
 
@@ -47,7 +47,15 @@ qm set 9000 --agent enabled=1
 qm template 9000
 ```
 
-**2.2)** Verifica el estado del cluster (elite01):
+**2.2)** Crear el API Token en Proxmox para orquestación:
+
+En Proxmox ve a **Datacenter → Permissions**:
+
+1. Crea un usuario (ej. `terraform@pve` en **Users**).
+2. En **API Tokens → Add**, crea un token (ej. `iac`) y guarda el **Token ID** y el **Secret**.
+3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
+
+![API Token Permission](images/01APItoken.png)
 
 ```text
 pvecm status
