@@ -27,13 +27,13 @@ Script Overview (prepare.sh): Automated ZFS Pool & PBS Datastore Creator:
 
 Creating a Cluster.
 
-**2.1)** Escoge un node y crea el cluster:
+**2.1)** Escoge cualquier node y crea el cluster (elite01):
 
 ```text
 pvecm create stecluster
 ```
 
-**2.2)** Verifica el estado del cluster:
+**2.2)** Verifica el estado del cluster (elite01):
 
 ```text
 pvecm status
