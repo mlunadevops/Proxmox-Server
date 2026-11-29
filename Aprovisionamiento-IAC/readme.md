@@ -64,21 +64,21 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 **3.2.3). Asigna los permisos (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red para que Terraform) pueda clonar, arrancar, ajustar y destruir VMs.**
 
-La forma directa es asignar el rol `PVEVMAdmin` (o un rol equivalente con privilegios de VM, disco y red) sobre la ruta `/`:
+La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privilegios de VM, disco y red) sobre la ruta `/`:
 
-1. Ve a **Datacenter → Permissions → Add → User Permission** (o **API Token Permission**).
+**3.2.4)** Ve a **Datacenter → Permissions → Add → User Permission** (o **API Token Permission**).
 
   ![User Permission](images/07Userpermission.png)
 
-3. Selecciona **Path:** `/` para aplicar el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
+**3.2.5)** Selecciona **Path:** `/` para aplicar el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
 
     ![User Permission1](images/08Userpermission.png)
 
-5. Elige el usuario **`terraform@pve`** (o el token **`terraform@pve!iac`**) y selecciona el rol **`PVEVMAdmin`**.
+**3.2.6)** Elige el usuario **`terraform@pve`** (o el token **`terraform@pve!iac`**) y selecciona el rol **`PVEVMAdmin`**, clic en **Add**.
 
 ![User Permission2](images/09Userpermission.png)
 
-6. Haz clic en **Add**.
+
 
 
 
