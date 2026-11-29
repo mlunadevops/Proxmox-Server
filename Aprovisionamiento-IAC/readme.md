@@ -63,6 +63,9 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 ![User Permission](images/07Userpermission.png)
 
+![User Permission1](images/08Userpermission.png)
+
+
 ```text
 pvecm status
 ```
