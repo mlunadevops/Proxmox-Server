@@ -52,7 +52,7 @@ qm template 9000
 
 En Proxmox ve a **Datacenter → Permissions**:
 
-**3.2.1) Crea un usuario (ej. `terraform@pve` en Users).
+**3.2.1) Crea un usuario (ej. `terraform@pve` en Users).**
 
 ![Usuario IaC](images/05Usuarioiac.png)
 
