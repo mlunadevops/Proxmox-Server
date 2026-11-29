@@ -13,24 +13,6 @@
 
 **This scripts (prepare.sh)**: create a datastore and prepare the physical disk in **RAID 1** or alone if you want.
 
-This script streamlines the post-installation storage setup for Proxmox Backup Server. It detects the system disk to prevent accidental wipes, configures ZFS (Single or Mirror), and integrates the new storage directly into the PBS management system.
-
-## Context and problem:
-
-This process is repetitive, prone to human error (especially the risk of deleting the OS disk), and not standardized across installations. The script automates the entire flow with prior security validations.
-
-## Variables (User Input):
-
-Variable	Origen	Descripción	Ejemplo / Valores:
-
-
-## Key Funcionalities:
-
-**Intelligent OS Detection:** 
-
-## Use Case:
-
-Use this script when you need to connect a Proxmox VE (PVE) node to your Backup Server. Instead of sharing the master password, you create a unique user for that specific node and its designated storage.
 
 ## Logic & Flow:
 
@@ -39,8 +21,6 @@ Use this script when you need to connect a Proxmox VE (PVE) node to your Backup 
 Script detects and displays the available physical disks in PBS, allows you to create a **RAID 1** in software with the disks you specify, and will create a **ZFS datastore** (the place where backups will be stored). The variables that the user must add are:
 
 Script Overview (prepare.sh): Automated ZFS Pool & PBS Datastore Creator:
-
-
 
 
 ## 2. IMPLEMENTATION:
@@ -59,37 +39,22 @@ pvecm create stecluster
 pvecm status
 ```
 
+![Cluster](images/01PVECluster.png)
 
-![Flujo](images/01PVECluster.png)
-
-
-
-![PVE Post-Install](images/01PBS.png)
-
-**2.2) This scripts (prepare.sh), create a datastore and prepare the physical disk in RAID 1 or alone if you want.**
+**2.3)** En elite02 (consola / SSH), únelos al clúster apuntando a la IP de elite01:
 
 ```text
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Backup-Server-Tools/main/1.prepare%20disks/prepare.sh)"
+pvecm add 192.168.0.11
 ```
-![Implementar Datastores](images/02curl.png)
+![Cluster](images/01PVECluster.png)
 
-## 3. USER OUTPUTS:
+**2.4)** En pvethinkpad (consola / SSH), únelos al clúster apuntando a la IP de elite01:
 
-Pantallas:
+```text
+pvecm add 192.168.0.12
+```
 
-**3.1)** Displays the available physical disks.
 
- <img width="576" height="240" alt="image" src="https://github.com/user-attachments/assets/3f83d1ed-9d16-4df8-a5fe-bc8860eea372" />
 
-**3.2)** Requests the variables:
-
-**EMAIL:** The email address where Proxmox Backup Server (PBS) will send alerts.
-
-**DISK_A_RAW:** The identifier of the first physical disk you want to use.
-
-**DISK_B_RAW:** The identifier of the second disk (only if creating a Mirror).
-
-**POOL_NAME:** A custom name for your new ZFS storage pool and PBS datastore.
-
-<img width="649" height="333" alt="image" src="https://github.com/user-attachments/assets/99cede99-7303-443e-9109-e6b02d58f254" />
+![PVE Post-Install](images/01PVEC.png)
 
