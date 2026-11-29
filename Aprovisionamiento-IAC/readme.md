@@ -78,9 +78,32 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 ![User Permission2](images/09Userpermission.png)
 
-## 3. IMPLEMENTATION:
+## 4. IMPLEMENTATION:
+
+**4.1**) Crear Keygen:
 
 ```text
 ssh-keygen -t ed25519 -C "steclustercontrol"
 ```
+
 ![User Permission2](images/01creacionkeygen.png)
+
+**4.2**) Instala OpenTofu y Ansible:En Ubuntu / WSL2.Instala las dependencias básicas y luego OpenTofu y Ansible en tu estación de control:
+
+```text
+sudo apt update && sudo apt install -y curl gnupg software-properties-common ansible
+```
+
+![Opentofuinstall](images/10opentofu.png)
+
+
+
+```text
+sudo apt update && sudo apt install -y curl gnupg software-properties-common ansible
+
+# Instalar OpenTofu desde su repositorio oficial
+curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.sh -o install-opentofu.sh
+chmod +x install-opentofu.sh
+./install-opentofu.sh --install-method deb
+rm install-opentofu.sh
+```
