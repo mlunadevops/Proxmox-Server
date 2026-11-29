@@ -78,14 +78,6 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 ![User Permission2](images/09Userpermission.png)
 
-
-
-
-
-
-
-
-
 ```text
 pvecm status
 ```
