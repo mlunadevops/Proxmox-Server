@@ -28,15 +28,13 @@ En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propi
 **`cloud-init`** es una herramienta de inicialización de código abierto que se utiliza para personalizar y configurar automáticamente instancias de máquinas virtuales Linux cuando se inician por primera vez.
 
 
-## TOPOLOGY
+## 2 TOPOLOGY
 
 ![Cluster](images/top.svg)
 
-## 2. IMPLEMENTATION:
+## 3. IMPLEMENTATION:
 
-Creating a Cluster.
-
-**2.1)** En cualquier nodo crea la plantilla base **Cloud-Init** (para Terraform / OpenTofu):
+**3.1) Preparación de plantilla base (Golden Image con Cloud-Init):** En cualquier nodo crea la plantilla base **Cloud-Init** (para Terraform / OpenTofu):
 
 ```text
 wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
@@ -50,7 +48,7 @@ qm set 9000 --agent enabled=1
 qm template 9000
 ```
 
-**2.2)** Crear el API Token en Proxmox para orquestación:
+**3.2)** Crear el API Token en Proxmox para orquestación:
 
 En Proxmox ve a **Datacenter → Permissions**:
 
