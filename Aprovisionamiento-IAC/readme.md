@@ -125,7 +125,14 @@ mkdir -p ~/lab-tofu && cd ~/lab-tofu
 nano main.tf
 ```
 
-Configurar el archivo main.tf con el siguiente contenido:
+Configurar el archivo main.tf con el siguiente contenido, estas son las claves del API:
+
+```text
+terraform@pve!IAC
+1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
+```
+
+
 
 ```text
 terraform {
