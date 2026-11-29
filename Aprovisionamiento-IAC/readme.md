@@ -109,3 +109,12 @@ rm install-opentofu.sh
 ```
 ![Opentofuinstall](images/11opentofu.png)
 
+Verificar la instalacion:
+
+```text
+tofu version
+ansible --version
+ls -la ~/.ssh/id_ed25519.pub
+```
+![Opentofuinstall](images/12verificaropentofu.png)
+
