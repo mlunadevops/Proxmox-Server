@@ -103,3 +103,5 @@ chmod +x install-opentofu.sh
 ./install-opentofu.sh --install-method deb
 rm install-opentofu.sh
 ```
+![Opentofuinstall](images/11opentofu.png)
+
