@@ -132,14 +132,23 @@ mkdir -p ~/lab-tofu && cd ~/lab-tofu
 nano main.tf
 ```
 
-Configurar el archivo main.tf con el siguiente contenido, estas son las claves del API:
+Configurar el archivo **main.tf** con el siguiente contenido, estas son las claves del API:
 
 ```text
 terraform@pve!IAC
 1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
 ```
+El contenido del main.tf hace lo siguiente:
 
+1) Clona la plantilla 9000 dos veces.
 
+2) Asigna a cada clon su nombre, node, VM ID, CPU, RAM, IP y usuario SSH.
+
+3) Arranca las VMs (por defecto) y cloud-init configura red y usuario.
+
+4) Guarda todo en terraform.tfstate.
+
+Si luego añades una tercera entrada al mapa vms y vuelves a aplicar, solo se creará esa VM; las otras dos no se tocan
 
 ```text
 terraform {
