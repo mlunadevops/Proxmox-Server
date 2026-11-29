@@ -61,56 +61,20 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
 
+La forma más directa es asignar el rol `PVEVMAdmin` (o un rol personalizado equivalente con privilegios de VM, disco y red) sobre la ruta `/`:
+
+3.1. Ve a **Datacenter → Permissions → Add → User Permission** (o **API Token Permission** si dejaste *Privilege Separation* activa).
+3.2. Selecciona **Path:** `/` para aplicar el permiso a todo el datacenter (o asigna permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>` si prefieres acotar el alcance).
+3.3 Elige el usuario `terraform@pve` (o el token `terraform@pve!iac`) y selecciona el rol `PVEVMAdmin`.
+3.4. Haz clic en **Add**.
+   - **Verificación:** En **Datacenter → Permissions**, la fila con **Path:** `/` muestra el usuario/token y el rol `PVEVMAdmin`.
+
 ![User Permission](images/07Userpermission.png)
 
 ![User Permission1](images/08Userpermission.png)
 
+![User Permission2](images/09Userpermission.png)
 
 ```text
 pvecm status
 ```
-
-![Cluster](images/01PVECluster.png)
-
-**2.3)** En elite02 (consola / SSH), únelos al clúster apuntando a la IP de elite01:
-
-```text
-pvecm add 192.168.0.11
-```
-```text
-pvecm add 192.168.0.11 -fingerprint '72:AB:8D:A1:62:E1:FA:E5:A0:D7:ED:F4:62:31:74:97:B7:09:56:FE:CC:C9:5F:F1:2D:FF:72:0A:C1:5C:91:F4'
-```
-![Cluster](images/02Add12.png)
-
-**2.4)** En pvethinkpad (consola / SSH), únelos al clúster apuntando a la IP de elite01:
-
-```text
-pvecm add 192.168.0.11
-```
-```text
-pvecm add 192.168.0.11 -fingerprint '72:AB:8D:A1:62:E1:FA:E5:A0:D7:ED:F4:62:31:74:97:B7:09:56:FE:CC:C9:5F:F1:2D:FF:72:0A:C1:5C:91:F4'
-```
-
-**2.5)** Añadir el Proxmox Backup Server (Conectar el Proxmox Backup Server (`192.168.0.10`) al clúster):
-
-Antes de empezar a crear VMs automatizadas y desplegar clústeres/servicios:
-
-1. En la interfaz web de PBS (`https://192.168.0.10:8007`), confirma que tu datastore existe y copia el **SHA-256 fingerprint** del certificado.
-2. En la interfaz web de Proxmox (`https://192.168.0.11:8006`), ve a **Datacenter → Storage → Add → Proxmox Backup Server**. Completa **ID** (ej. `pbs-backup`), **Server** (`192.168.0.10`), usuario/contraseña del datastore, nombre del **Datastore** y el **Fingerprint**. Así todos los nodos del clúster podrán respaldar y restaurar desde ahí.
-
-![Cluster](images/03Addpbs.png)
-
-**2.6)** Reiniciar servicios del cluster.
-
-```text
-systemctl restart corosync
-systemctl restart pve-cluster
-```
-
-**2.6)** Visualizar estatus del cluster.
-
-```text
-pvesh get /cluster/status
-```
-
-![Cluster Status](images/04PVEclusterstatus.png)
