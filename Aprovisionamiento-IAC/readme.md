@@ -11,7 +11,7 @@
 
 ## 1. Introduction and Theoretical Framework:
 
-Lo que vas a hacer a partir de este punto se conoce principalmente como Infrastructure as Code (IaC) o aprovisionamiento automatizado de infraestructura, combinando la creación de una imagen base / plantilla dorada (golden image o base template) con Cloud-Init.
+Implementar **Infrastructure as Code (IaC)** o aprovisionamiento automatizado de infraestructura, combinando la creación de una imagen base / plantilla dorada (golden image o base template) con Cloud-Init.
 
 En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propio:
 
