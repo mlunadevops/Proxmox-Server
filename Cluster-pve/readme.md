@@ -17,9 +17,7 @@
 
 ![Cluster](images/top.svg)
 
-![Cluster](images/01PVECl.png)
-
-
+![Cluster](images/Topologiacluster.jpg)
 
 ## 2. IMPLEMENTATION:
 
