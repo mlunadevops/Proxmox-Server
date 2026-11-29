@@ -48,7 +48,7 @@ qm set 9000 --agent enabled=1
 qm template 9000
 ```
 
-**3.2)** Crear el API Token en Proxmox para orquestación:
+**3.2)Crear el API Token en Proxmox para orquestación:** 
 
 En Proxmox ve a **Datacenter → Permissions**:
 
