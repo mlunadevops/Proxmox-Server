@@ -118,3 +118,77 @@ ls -la ~/.ssh/id_ed25519.pub
 ```
 ![Opentofuinstall](images/12verificaropentofu.png)
 
+Inicializar Opentofu:
+
+```text
+mkdir -p ~/lab-tofu && cd ~/lab-tofu
+nano main.tf
+```
+
+Configurar el archivo main.tf con el siguiente contenido:
+
+```text
+terraform {
+  required_providers {
+    proxmox = {
+      source  = "bpg/proxmox"
+      version = "~> 0.66"
+    }
+  }
+}
+
+provider "proxmox" {
+  endpoint  = "https://192.168.0.11:8006/"
+  api_token = "terraform@pve!iac=TU-SECRET-AQUI"
+  insecure  = true
+}
+
+variable "vms" {
+  default = {
+    "lab-vm-01" = { node = "elite01", vm_id = 301, ip = "192.168.0.201/24" }
+    "lab-vm-02" = { node = "elite02", vm_id = 302, ip = "192.168.0.202/24" }
+  }
+}
+
+resource "proxmox_virtual_environment_vm" "test_vms" {
+  for_each  = var.vms
+  name      = each.key
+  node_name = each.value.node
+  vm_id     = each.value.vm_id
+
+  clone {
+    node_name = "elite01"
+    vm_id     = 9000
+  }
+
+  cpu {
+    cores = 2
+    type  = "x86-64-v2"
+  }
+
+  memory {
+    dedicated = 2048
+  }
+
+  initialization {
+    ip_config {
+      ipv4 {
+        address = each.value.ip
+        gateway = "192.168.0.1"
+      }
+    }
+    user_account {
+      username = "ubuntu"
+      keys     = [file("~/.ssh/id_ed25519.pub")]
+    }
+  }
+}
+```
+
+
+
+```text
+tofu init
+tofu plan
+```
+
