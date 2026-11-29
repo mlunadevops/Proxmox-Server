@@ -16,7 +16,7 @@
 ## TOPOLOGY
 
 
-![Cluster](images/01PVECluster.png)
+![Cluster](images/01PVECl.png)
 
 ## 2. IMPLEMENTATION:
 
