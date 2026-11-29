@@ -30,13 +30,12 @@ Use this script when you
 
 ## Logic & Flow:
 
-**Verification:** Checks the health of the pool and confirms registration within the PBS environment.
 
 ![Flujo](images/preparedisk.svg)
 
 ## 2. IMPLEMENTATION:
 
-This script provides options for managing Proxmox VE repositories, including disabling the Enterprise Repo, adding or correcting PVE sources, enabling the No-Subscription Repo, adding the test Repo, disabling the subscription nag, updating Proxmox VE, and rebooting the system.
+This script provides options for managing Proxmox VE repositories, including disabling the **Enterprise Repo**, adding or correcting PVE sources, enabling the No-Subscription Repo, adding the test Repo, disabling the subscription nag, updating Proxmox VE, and rebooting the system.
 
 **2.1)** Run the following command:
 
