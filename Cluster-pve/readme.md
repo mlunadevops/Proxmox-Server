@@ -11,17 +11,7 @@
 
 ## 1. Introduction and Theoretical Framework:
 
-Lo que vas a hacer a partir de este punto se conoce principalmente como Infrastructure as Code (IaC) o aprovisionamiento automatizado de infraestructura, combinando la creación de una imagen base / plantilla dorada (golden image o base template) con Cloud-Init.
 
-En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propio:
-
-Preparación de plantilla base (Golden Image con Cloud-Init): crear una máquina virtual base lista para clonarse e inyectar red, usuarios y llaves SSH al arrancar.
-
-Aprovisionamiento declarativo (Terraform / OpenTofu): crear, modificar y destruir máquinas virtuales y recursos en Proxmox a partir de código declarativo.
-
-Gestión de configuración (Ansible): configurar los sistemas operativos, paquetes, seguridad y servicios (como Docker o K3s) de forma repetible e idempotente.
-
-Orquestación de infraestructura: coordinar todo el ciclo de vida de los nodos y cargas de trabajo desde una definición reproducible.
 
 ## TOPOLOGY
 
