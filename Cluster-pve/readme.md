@@ -13,7 +13,6 @@
 
 **This scripts (prepare.sh)**: create a datastore and prepare the physical disk in **RAID 1** or alone if you want.
 
-
 ## Logic & Flow:
 
 **Verification:** Checks the health of the pool and confirms registration within the PBS environment.
@@ -21,7 +20,6 @@
 Script detects and displays the available physical disks in PBS, allows you to create a **RAID 1** in software with the disks you specify, and will create a **ZFS datastore** (the place where backups will be stored). The variables that the user must add are:
 
 Script Overview (prepare.sh): Automated ZFS Pool & PBS Datastore Creator:
-
 
 ## 2. IMPLEMENTATION:
 
@@ -46,12 +44,15 @@ pvecm status
 ```text
 pvecm add 192.168.0.11
 ```
-![Cluster](images/01PVECluster.png)
+```text
+pvecm add 192.168.0.11 -fingerprint '72:AB:8D:A1:62:E1:FA:E5:A0:D7:ED:F4:62:31:74:97:B7:09:56:FE:CC:C9:5F:F1:2D:FF:72:0A:C1:5C:91:F4'
+```
+![Cluster](images/02Add12.png)
 
 **2.4)** En pvethinkpad (consola / SSH), únelos al clúster apuntando a la IP de elite01:
 
 ```text
-pvecm add 192.168.0.12
+pvecm add 192.168.0.11
 ```
 
 
