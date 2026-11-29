@@ -52,11 +52,11 @@ qm template 9000
 
 En Proxmox ve a **Datacenter → Permissions**:
 
-1. Crea un usuario (ej. `terraform@pve` en **Users**).
+**3.2.1) Crea un usuario (ej. `terraform@pve` en Users).
 
 ![Usuario IaC](images/05Usuarioiac.png)
 
-2. En **API Tokens → Add**, crea un token (ej. `iac`) y guarda el **Token ID** y el **Secret**.
+**3.2.1)  En **API Tokens → Add**, crea un token (ej. `iac`) y guarda el **Token ID** y el **Secret**.**
 
 ![Usuario IaC](images/05Apitokenservicio.png)
 
