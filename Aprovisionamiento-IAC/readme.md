@@ -56,7 +56,7 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 ![Usuario IaC](images/05Usuarioiac.png)
 
-**3.2.1)  En **API Tokens → Add**, crea un token asociado al usuario (ej. terraform@pve `iac`) y guarda el **Token ID** y el **Secret**.**
+**3.2.2)  En **API Tokens → Add**, crea un token asociado al usuario (ej. terraform@pve `iac`) y guarda el **Token ID** y el **Secret**.**
 
 ![Usuario IaC](images/05Apitokenservicio.png)
 
@@ -71,7 +71,8 @@ La forma directa es asignar el rol `PVEVMAdmin` (o un rol equivalente con privil
   ![User Permission](images/07Userpermission.png)
 
 3. Selecciona **Path:** `/` para aplicar el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
-   ![User Permission1](images/08Userpermission.png)
+
+    ![User Permission1](images/08Userpermission.png)
 
 5. Elige el usuario **`terraform@pve`** (o el token **`terraform@pve!iac`**) y selecciona el rol **`PVEVMAdmin`**.
 
