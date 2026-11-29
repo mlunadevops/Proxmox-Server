@@ -26,13 +26,7 @@ Variable	Origen	Descripción	Ejemplo / Valores:
 
 ## Key Funcionalities:
 
-**Intelligent OS Detection:** Uses **lsblk** and **findmnt** to identify the physical disk hosting the root partition (even on LVM) to ensure it is never formatted by mistake.
-
-**Flexible Redundancy:** Supports both Single Disk (no redundancy) and Mirror (RAID 1) configurations based on user input.
-
-**Proxmox Integration:** Automatically updates the root user's email and registers the new ZFS pool as a PBS Datastore using the proxmox-backup-manager CLI.
-
-**ZFS Optimization:** Applies best-practice settings, including lz4 compression and atime=off for improved performance.
+**Intelligent OS Detection:** 
 
 ## Use Case:
 
@@ -51,12 +45,12 @@ Script Overview (prepare.sh): Automated ZFS Pool & PBS Datastore Creator:
 
 ## 2. IMPLEMENTATION:
 
-This script provides options for managing Proxmox VE repositories, including disabling the Enterprise Repo, adding or correcting PVE sources, enabling the No-Subscription Repo, adding the test Repo, disabling the subscription nag, updating Proxmox VE, and rebooting the system.
+Creating a Cluster.
 
 **2.1)** Run the following command:
 
 ```text
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh)"
+pvecm create lab-cluster
 ```
 
 ![PVE Post-Install](images/01PBS.png)
