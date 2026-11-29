@@ -1,7 +1,7 @@
 # TECHNICAL LOG & AUTOMATION ENGINEERING GUIDE
 
 ## Creating a Cluster in Proxmox Backup Server
-## Automated ZFS Pool & PBS Datastore Creator
+## Cluster
 **Miguelangel Luna**
 ---
 
