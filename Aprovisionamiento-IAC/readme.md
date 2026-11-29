@@ -213,5 +213,6 @@ resource "proxmox_virtual_environment_vm" "test_vms" {
 ```text
 tofu init
 tofu plan
+tofu apply -auto-approve
 ```
 
