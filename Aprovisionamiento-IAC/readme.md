@@ -96,11 +96,7 @@ sudo apt update && sudo apt install -y curl gnupg software-properties-common ans
 
 ![Opentofuinstall](images/10opentofu.png)
 
-
-
 ```text
-sudo apt update && sudo apt install -y curl gnupg software-properties-common ansible
-
 # Instalar OpenTofu desde su repositorio oficial
 curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.sh -o install-opentofu.sh
 chmod +x install-opentofu.sh
