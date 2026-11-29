@@ -33,10 +33,18 @@ En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propi
 
 Creating a Cluster.
 
-**2.1)** Escoge cualquier node y crea el cluster (elite01):
+**2.1)** En cualquier nodo crea la plantilla base **Cloud-Init** (para Terraform / OpenTofu):
 
 ```text
-pvecm create stecluster
+wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+qm create 9000 --name "ubuntu-2404-template" --memory 2048 --cores 2 --cpu x86-64-v2 --net0 virtio,bridge=vmbr0
+qm importdisk 9000 noble-server-cloudimg-amd64.img local-lvm
+qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0
+qm set 9000 --ide2 local-lvm:cloudinit
+qm set 9000 --boot c --bootdisk scsi0
+qm set 9000 --serial0 socket --vga serial0
+qm set 9000 --agent enabled=1
+qm template 9000
 ```
 
 **2.2)** Verifica el estado del cluster (elite01):
