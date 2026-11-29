@@ -27,8 +27,6 @@ En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propi
 
 ![Cluster](images/top.svg)
 
-
-
 ## 2. IMPLEMENTATION:
 
 Creating a Cluster.
@@ -57,7 +55,7 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 2. En **API Tokens → Add**, crea un token (ej. `iac`) y guarda el **Token ID** y el **Secret**.
 
-![Usuario IaC](images/05Usuarioiac.png)
+![Usuario IaC](images/05Apitokenservicio.png)
 
 3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
 
