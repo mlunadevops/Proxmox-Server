@@ -60,6 +60,13 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 ![Usuario IaC](images/05Apitokenservicio.png)
 
+Claves API generadas:
+
+```text
+terraform@pve!IAC
+1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
+```
+
 ![API Token Permission](images/06Apitokenservicio.png)
 
 **3.2.3). Asigna los permisos (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red para que Terraform) pueda clonar, arrancar, ajustar y destruir VMs.**
