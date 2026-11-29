@@ -90,11 +90,15 @@ ssh-keygen -t ed25519 -C "steclustercontrol"
 
 **4.2**) Instala OpenTofu y Ansible:En Ubuntu / WSL2.Instala las dependencias básicas y luego OpenTofu y Ansible en tu estación de control:
 
+Instalar Ansible:
+
 ```text
 sudo apt update && sudo apt install -y curl gnupg software-properties-common ansible
 ```
 
 ![Opentofuinstall](images/10opentofu.png)
+
+Instalar opentofu:
 
 ```text
 # Instalar OpenTofu desde su repositorio oficial
