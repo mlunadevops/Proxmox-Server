@@ -15,8 +15,11 @@
 
 ## TOPOLOGY
 
+![Cluster](images/top.svg)
 
 ![Cluster](images/01PVECl.png)
+
+
 
 ## 2. IMPLEMENTATION:
 
