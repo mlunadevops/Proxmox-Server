@@ -153,7 +153,7 @@ terraform {
 
 provider "proxmox" {
   endpoint  = "https://192.168.0.11:8006/"
-  api_token = "terraform@pve!iac=TU-SECRET-AQUI"
+  api_token = "terraform@pve!iac=1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548"
   insecure  = true
 }
 
