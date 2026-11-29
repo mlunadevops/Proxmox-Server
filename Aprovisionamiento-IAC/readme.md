@@ -23,6 +23,11 @@ En términos prácticos, el flujo de trabajo tiene estas etapas con nombre propi
 
 **4)  Orquestación de infraestructura:** coordinar todo el ciclo de vida de los nodos y cargas de trabajo desde una definición reproducible.
 
+**¿Qué es `cloud-init`?**
+
+**`cloud-init`** es una herramienta de inicialización de código abierto que se utiliza para personalizar y configurar automáticamente instancias de máquinas virtuales Linux cuando se inician por primera vez.
+
+
 ## TOPOLOGY
 
 ![Cluster](images/top.svg)
