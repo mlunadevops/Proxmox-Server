@@ -52,6 +52,9 @@ pvecm add 192.168.0.11 -fingerprint '72:AB:8D:A1:62:E1:FA:E5:A0:D7:ED:F4:62:31:7
 pvecm add 192.168.0.11
 ```
 
+```text
+pvecm add 192.168.0.11 -fingerprint '72:AB:8D:A1:62:E1:FA:E5:A0:D7:ED:F4:62:31:74:97:B7:09:56:FE:CC:C9:5F:F1:2D:FF:72:0A:C1:5C:91:F4'
+```
 
 
 ![PVE Post-Install](images/01PVEC.png)
