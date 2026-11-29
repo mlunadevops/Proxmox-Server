@@ -78,6 +78,8 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 ![User Permission2](images/09Userpermission.png)
 
+## 3. IMPLEMENTATION:
+
 ```text
-pvecm status
+ssh-keygen -t ed25519 -C "lab-control"
 ```
