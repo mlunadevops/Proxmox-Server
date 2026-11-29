@@ -1,6 +1,6 @@
 # TECHNICAL LOG & AUTOMATION ENGINEERING GUIDE
 
-## Creating a Cluster in Proxmox Backup Server
+## Creating a Cluster in Proxmox Server
 ## Cluster
 **Miguelangel Luna**
 ---
