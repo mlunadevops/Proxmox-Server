@@ -61,7 +61,7 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
 
-
+![User Permission](images/07Userpermission.png)
 
 ```text
 pvecm status
