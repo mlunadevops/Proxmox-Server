@@ -81,5 +81,6 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 ## 3. IMPLEMENTATION:
 
 ```text
-ssh-keygen -t ed25519 -C "lab-control"
+ssh-keygen -t ed25519 -C "steclustercontrol"
 ```
+![User Permission2](images/01creacionkeygen.png)
