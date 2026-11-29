@@ -55,6 +55,9 @@ En Proxmox ve a **Datacenter → Permissions**:
 2. En **API Tokens → Add**, crea un token (ej. `iac`) y guarda el **Token ID** y el **Secret**.
 3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
 
+![Usuario IaC](images/05Usuarioiac.png)
+
+
 ![API Token Permission](images/01APItoken.png)
 
 ```text
