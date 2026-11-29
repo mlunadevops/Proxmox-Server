@@ -57,9 +57,11 @@ En Proxmox ve a **Datacenter → Permissions**:
 
 ![Usuario IaC](images/05Apitokenservicio.png)
 
+![API Token Permission](images/06Apitokenservicio.png)
+
 3. Asigna los permisos necesarios (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red según el proveedor que uses) para que Terraform/OpenTofu pueda clonar, arrancar, ajustar y destruir VMs.
 
-![API Token Permission](images/06Apitokenservicio.png)
+
 
 ```text
 pvecm status
