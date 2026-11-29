@@ -1,6 +1,6 @@
 # TECHNICAL LOG & AUTOMATION ENGINEERING GUIDE
 
-## Disabling the **Enterprise Repo*
+## Disabling the Enterprise Repo
 
 **Miguelangel Luna**
 ---
