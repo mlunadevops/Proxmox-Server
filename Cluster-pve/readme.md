@@ -40,18 +40,29 @@ Script detects and displays the available physical disks in PBS, allows you to c
 
 Script Overview (prepare.sh): Automated ZFS Pool & PBS Datastore Creator:
 
-![Flujo](images/preparedisk.svg)
+
 
 
 ## 2. IMPLEMENTATION:
 
 Creating a Cluster.
 
-**2.1)** Run the following command:
+**2.1)** Escoge un node y crea el cluster:
 
 ```text
-pvecm create lab-cluster
+pvecm create stecluster
 ```
+
+**2.2)** Verifica el estado del cluster:
+
+```text
+pvecm status
+```
+
+
+![Flujo](images/01PVECluster.png)
+
+
 
 ![PVE Post-Install](images/01PBS.png)
 
