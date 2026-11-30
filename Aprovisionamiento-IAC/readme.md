@@ -96,6 +96,12 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 ![User Permission2](images/09Userpermission.png)
 
+
+**3.2.7)** Dar permisos al API Token  el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
+
+![Permisos al Token](images/13Asingarpermisostoken.png)
+
+
 ## 4. IMPLEMENTATION:
 
 **4.1**) Crear Keygen:
