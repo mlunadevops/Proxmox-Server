@@ -90,7 +90,7 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 **3.2.5)** Selecciona **Path:** `/` para aplicar el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
 
-    ![User Permission1](images/08Userpermission.png)
+  ![User Permission](images/08Userpermission.png)
 
 **3.2.6)** Elige el usuario **`terraform@pve`** (o el token **`terraform@pve!iac`**) y selecciona el rol **`PVEVMAdmin`**, clic en **Add**.
 
