@@ -138,15 +138,15 @@ Configurar el archivo **main.tf** con el siguiente contenido, estas son las clav
 terraform@pve!IAC
 1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
 ```
-El contenido del main.tf hace lo siguiente:
+El contenido del **main.tf** hace lo siguiente:
 
-1) Clona la plantilla 9000 dos veces.
+1) Clona la plantilla 9000 dos (2) veces.
 
 2) Asigna a cada clon su nombre, node, VM ID, CPU, RAM, IP y usuario SSH.
 
-3) Arranca las VMs (por defecto) y cloud-init configura red y usuario.
+3) Arranca las VMs (por defecto) y **cloud-init** configura red y usuario.
 
-4) Guarda todo en terraform.tfstate.
+4) Guarda todo en **terraform.tfstate**.
 
 Si luego añades una tercera entrada al mapa vms y vuelves a aplicar, solo se creará esa VM; las otras dos no se tocan
 
