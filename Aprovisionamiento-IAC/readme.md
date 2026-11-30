@@ -67,6 +67,15 @@ terraform@pve!IAC
 1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
 ```
 
+Probar las claves generadas:
+
+```text
+  curl -k -s -w "\nHTTP_CODE: %{http_code}\n" \
+  -H 'Authorization: PVEAPIToken=terraform@pve!IAC=1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548' \
+  'https://192.168.0.11:8006/api2/json/version'
+```
+
+
 ![API Token Permission](images/06Apitokenservicio.png)
 
 **3.2.3). Asigna los permisos (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red para que Terraform) pueda clonar, arrancar, ajustar y destruir VMs.**
