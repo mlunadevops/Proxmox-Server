@@ -77,6 +77,7 @@ Probar las claves generadas:
   'https://192.168.0.11:8006/api2/json/version'
 ```
 
+![Verificacion de credenciales](images/12verificacioncredenciales.png)
 
 
 **3.2.3). Asigna los permisos (rol como `PVEVMAdmin` o permisos sobre VMs, datastore y red para que Terraform) pueda clonar, arrancar, ajustar y destruir VMs.**
