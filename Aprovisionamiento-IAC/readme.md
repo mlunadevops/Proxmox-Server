@@ -99,6 +99,8 @@ La forma directa es asignar el rol **`PVEVMAdmin`** (o rol equivalente con privi
 
 **3.2.7)** Dar permisos al API Token  el permiso a todo el datacenter (o permisos por separado en `/vms`, `/storage` y `/sdn` o `/nodes/<nodo>`).
 
+En Datacenter → Permissions, vuelve a hacer clic en Add y selecciona API Token Permission
+
 ![Permisos al Token](images/13Asingarpermisostoken.png)
 
 
