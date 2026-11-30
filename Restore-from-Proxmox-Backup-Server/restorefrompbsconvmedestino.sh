@@ -1,1 +1,113 @@
+#!/bin/bash
 
+# --- 1. Automated Node Detection ---
+PVE_NODE=$(hostname)
+PVE_URL="https://localhost:8006/api2/json"
+TOKEN_FILE="/root/.pve_api_token"
+
+echo "-------------------------------------------------------"
+echo "    Proxmox Restore Utility - Node: $PVE_NODE"
+echo "-------------------------------------------------------"
+
+# --- 2. Interactive Email Setup ---
+read -p "Enter the Email Address for the report: " EMAIL_RECEIVER
+
+# --- 3. Security & Token Check ---
+if [ ! -f "$TOKEN_FILE" ]; then
+    echo -e "\n[✘] ERROR: Token file not found at $TOKEN_FILE"
+    echo "-------------------------------------------------------"
+    echo "To fix this, please run the following command as root:"
+    echo "echo 'root@pam!restore-script=SECRET' > $TOKEN_FILE"
+    echo "chmod 600 $TOKEN_FILE"
+    echo "-------------------------------------------------------"
+    exit 1
+fi
+
+API_TOKEN=$(cat "$TOKEN_FILE")
+
+# --- 4. List & Select PBS Storage ---
+echo -e "\n--- Fetching PBS Storages from PVE ---"
+storage_json=$(curl -s -k -H "Authorization: PVEAPIToken=$API_TOKEN" "$PVE_URL/storage")
+
+# Validate API connection
+if [[ $(echo "$storage_json" | jq -r '.data') == "null" ]]; then
+    echo "[✘] API Connection Failed. Check your Token ID and Secret."
+    exit 1
+fi
+
+mapfile -t pbs_list < <(echo "$storage_json" | jq -r '.data[] | select(.type == "pbs") | .storage')
+
+if [ ${#pbs_list[@]} -eq 0 ]; then
+    echo "[✘] No Proxmox Backup Server storage found."
+    exit 1
+fi
+
+echo "Select your PBS Datastore:"
+for i in "${!pbs_list[@]}"; do
+    echo "[$i] ${pbs_list[$i]}"
+done
+read -p "Enter number: " STORAGE_INDEX
+SELECTED_STORAGE=${pbs_list[$STORAGE_INDEX]}
+
+# --- 5. List & Select Backup Snapshot (Local Time) ---
+echo ""
+read -p "Enter the ORIGINAL VM ID to restore (e.g., 101): " ORIGINAL_VM_ID
+echo "--- Searching for VM $ORIGINAL_VM_ID snapshots in $SELECTED_STORAGE ---"
+
+backup_json=$(curl -s -k -H "Authorization: PVEAPIToken=$API_TOKEN" "$PVE_URL/nodes/$PVE_NODE/storage/$SELECTED_STORAGE/content")
+mapfile -t snapshots < <(echo "$backup_json" | jq -r --arg vmid "$ORIGINAL_VM_ID" '.data[] | select(.volid | contains("vm/" + $vmid + "/")) | .volid')
+
+if [ ${#snapshots[@]} -eq 0 ]; then
+    echo "[✘] No snapshots found for VM $ORIGINAL_VM_ID."
+    exit 1
+fi
+
+echo "Select the snapshot to RESTORE (Local Time):"
+for i in "${!snapshots[@]}"; do
+    utc_raw=$(echo "${snapshots[$i]}" | grep -oP '\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z')
+    local_time=$(date -d "$utc_raw" +"%Y-%m-%d %I:%M:%S %p")
+    echo "[$i] $local_time -- (${snapshots[$i]})"
+done
+
+read -p "Enter number: " SNAP_INDEX
+SELECTED_SNAP=${snapshots[$SNAP_INDEX]}
+
+# --- 6. NUEVA SECCIÓN: Elegir VMID de destino ---
+echo -e "\n[?] You can restore this backup with a NEW VM ID (useful for clusters)."
+read -p "Enter the NEW VM ID for the destination (or press ENTER to keep $ORIGINAL_VM_ID): " NEW_VM_ID
+
+# Si el usuario presiona Enter, usamos el ID original
+if [ -z "$NEW_VM_ID" ]; then
+    TARGET_VM_ID=$ORIGINAL_VM_ID
+    echo "[i] Using original VM ID: $TARGET_VM_ID"
+else
+    TARGET_VM_ID=$NEW_VM_ID
+    echo "[i] Restoring to NEW VM ID: $TARGET_VM_ID"
+fi
+
+# --- 7. Confirmation & Execution ---
+echo -e "\n[!] WARNING: This will restore the backup to VM ID $TARGET_VM_ID"
+read -p "Type 'yes' to confirm: " CONFIRM
+
+if [[ "$CONFIRM" == "yes" ]]; then
+    START_TIME=$(date)
+    echo "[+] Starting restore process... this may take some time."
+    
+    # Quitamos --unique 0 porque si restauramos a un ID nuevo, queremos que Proxmox lo maneje de forma estándar
+    if qmrestore "$SELECTED_SNAP" "$TARGET_VM_ID" --force 1; then
+        STATUS="SUCCESS"
+        ICON="[✓]"
+    else
+        STATUS="FAILED"
+        ICON="[✘]"
+    fi
+    END_TIME=$(date)
+
+    # --- 8. Send Email Report ---
+    echo "Sending email report to $EMAIL_RECEIVER..."
+    echo -e "Restore Report for VM\n\nOriginal VM ID: $ORIGINAL_VM_ID\nRestored to VM ID: $TARGET_VM_ID\nStatus: $STATUS\nNode: $PVE_NODE\nSnapshot: $SELECTED_SNAP\nStorage: $SELECTED_STORAGE\nStarted: $START_TIME\nFinished: $END_TIME" | mail -s "Proxmox Restore $STATUS: VM $TARGET_VM_ID" "$EMAIL_RECEIVER"
+
+    echo "$ICON Restore $STATUS. Summary sent."
+else
+    echo "[!] Operation cancelled."
+fi
