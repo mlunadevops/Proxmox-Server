@@ -69,7 +69,7 @@ terraform@pve!IAC
 1bdcd7b3-a86c-4b2e-92ad-8ffc6000f548
 ```
 
-Probar las claves generadas:
+**3.2.2)Probar las claves generadas:**
 
 ```text
   curl -k -s -w "\nHTTP_CODE: %{http_code}\n" \
