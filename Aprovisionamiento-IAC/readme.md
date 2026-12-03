@@ -1,6 +1,6 @@
 # TECHNICAL LOG & AUTOMATION ENGINEERING GUIDE
 
-## Aprovsionamiento automatizado de Infraestructura
+## Aprovisionamiento automatizado de Infraestructura
 ## Cluster
 **Miguelangel Luna**
 ---
