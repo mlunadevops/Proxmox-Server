@@ -7,10 +7,6 @@
 
 [Proxmox Backup Server](https://www.proxmox.com/en/downloads/proxmox-backup-server)
 
-Correr el siguiente script:
-
-
-
 **Nota:** En la carpeta del pve donde se va a restituir la VM debe estar el token en el archivo  **/root/.pve_api_token**, para que puede funcionar
 
 
