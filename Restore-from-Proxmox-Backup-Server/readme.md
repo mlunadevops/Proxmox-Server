@@ -85,7 +85,5 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Serv
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbsconvmedestino.sh)"
 ```
 
-
-
-**Nota:** En la carpeta del pve donde se va a restituir la VM debe estar el token en el archivo  **/root/.pve_api_token**, para que puede funcionar
+**Note:** In the PVE folder where the VM is to be restored, the token must be in the file /root/.pve_api_token for it to work.
 
