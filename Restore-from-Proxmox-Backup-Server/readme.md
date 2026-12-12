@@ -7,9 +7,13 @@
 
 [Proxmox Backup Server](https://www.proxmox.com/en/downloads/proxmox-backup-server)
 
+Correr el siguiente script:
+
 ```text
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbs.sh)"
 ```
+
+**Nota:** En la carpeta del pve donde se va a restituir la VM debe estar el token en el archivo  **/root/.pve_api_token**, para que puede funcionar
 
 
 ## 1. Introduction and Theoretical Framework
