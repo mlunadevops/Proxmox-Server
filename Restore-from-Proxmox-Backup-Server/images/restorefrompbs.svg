@@ -1,0 +1,414 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460">
+  <defs>
+    <style>
+      500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap');
+      
+      /* Typography */
+      .font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      
+      /* Animation keyframes */
+      @keyframes pulse-glow {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(88, 166, 255, 0.4)); }
+        50% { filter: drop-shadow(0 0 8px rgba(88, 166, 255, 0.8)); }
+      }
+      @keyframes pulse-success {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(63, 185, 80, 0.3)); }
+        50% { filter: drop-shadow(0 0 7px rgba(63, 185, 80, 0.7)); }
+      }
+      @keyframes flow-dash {
+        to { stroke-dashoffset: -20; }
+      }
+      @keyframes flow-dots {
+        to { stroke-dashoffset: -40; }
+      }
+      @keyframes data-packet {
+        0% { offset-distance: 0%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { offset-distance: 100%; opacity: 0; }
+      }
+      @keyframes signal-blink {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+      }
+      @keyframes bar-glow {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+      }
+
+      /* Animated utility classes */
+      .animated-glow { animation: pulse-glow 3s infinite ease-in-out; }
+      .animated-success-glow { animation: pulse-success 3.5s infinite ease-in-out; }
+      .flow-line { stroke-dasharray: 6, 4; animation: flow-dash 1.2s infinite linear; }
+      .flow-line-fast { stroke-dasharray: 4, 3; animation: flow-dash 0.8s infinite linear; }
+      .cond-dash { stroke-dasharray: 5, 3; animation: flow-dash 1.8s infinite linear; }
+      .packet { animation: data-packet 4s infinite linear; }
+      .packet-delay-1 { animation: data-packet 4s infinite linear; animation-delay: 1.3s; }
+      .packet-delay-2 { animation: data-packet 4s infinite linear; animation-delay: 2.6s; }
+      .blinker { animation: signal-blink 1.5s infinite ease-in-out; }
+      .active-bar { animation: bar-glow 2s infinite ease-in-out; }
+    </style>
+
+    
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A0F" />
+      <stop offset="50%" stop-color="#0B1016" />
+      <stop offset="100%" stop-color="#0D141D" />
+    </linearGradient>
+
+    <linearGradient id="blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F2937" />
+      <stop offset="100%" stop-color="#161B22" />
+    </linearGradient>
+
+    <linearGradient id="glow-pve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0.25" />
+    </linearGradient>
+
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D29922" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#9E6A03" stop-opacity="0.18" />
+    </linearGradient>
+
+    
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 5 L 0 9 z" fill="#484F58" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 5 L 0 9 z" fill="#58A6FF" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 5 L 0 9 z" fill="#3FB950" />
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 5 L 0 9 z" fill="#D29922" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 5 L 0 9 z" fill="#F85149" />
+    </marker>
+
+    
+    <path id="path-input-to-api" d="M 270 120 L 320 120 L 320 155 L 360 155" />
+    <path id="path-pipeline-flow" d="M 445 180 L 445 220" />
+    <path id="path-pipeline-flow2" d="M 445 285 L 445 320" />
+    <path id="path-success-to-out" d="M 530 355 L 610 355 L 610 300 L 710 300" />
+    <path id="path-token-check" d="M 230 185 L 340 185" />
+  </defs>
+
+  
+  <rect width="980" height="460" fill="url(#bg-grad)" />
+  
+  
+  <g opacity="0.15">
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#30363D" stroke-width="0.5" />
+    </pattern>
+    <rect width="980" height="460" fill="url(#grid)" />
+    
+    <line x1="0" y1="0" x2="980" y2="460" stroke="#1F242C" stroke-width="0.5" />
+    <line x1="980" y1="0" x2="0" y2="460" stroke="#1F242C" stroke-width="0.5" />
+  </g>
+
+  
+  <g id="header" transform="translate(0, 0)">
+    
+    <rect x="0" y="0" width="980" height="3" fill="#58A6FF" />
+    <rect x="20" y="12" width="6" height="6" fill="#58A6FF" opacity="0.8" />
+    <text x="34" y="22" class="font-sans" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">PROXMOX AUTOMATED RESTORE UTILITY</text>
+    <text x="34" y="36" class="font-mono" font-size="10.5" fill="#8B949E">DEVOPS SCRIPT EXECUTION WORKFLOW • NODE: $PVE_NODE • API: https://localhost:8006/api2/json</text>
+    
+    
+    <g transform="translate(805, 12)">
+      <rect x="0" y="0" width="155" height="24" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <circle cx="12" cy="12" r="3.5" fill="#58A6FF" class="blinker" />
+      <text x="24" y="16" class="font-mono" font-size="9" fill="#58A6FF" font-weight="bold">SHELL RUNNER: bash</text>
+      <text x="126" y="16" class="font-mono" font-size="8.5" fill="#8B949E">[qmrestore]</text>
+    </g>
+    <line x1="20" y1="46" x2="960" y2="46" stroke="#21262D" stroke-width="1" />
+  </g>
+
+  
+  <g id="col-inputs" transform="translate(20, 56)">
+    
+    <rect x="0" y="0" width="270" height="354" rx="6" fill="#0D1117" fill-opacity="0.75" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4" />
+    <rect x="0" y="0" width="270" height="24" rx="6" fill="#161B22" />
+    <path d="M 0 24 L 270 24" stroke="#30363D" stroke-width="1" />
+    <text x="12" y="16" class="font-mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">01. INPUTS &amp; ENVIRONMENT VARIABLES</text>
+
+    
+    <g transform="translate(10, 34)">
+      <rect x="0" y="0" width="250" height="42" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <text x="10" y="16" class="font-mono" font-size="9" font-weight="700" fill="#58A6FF">$PVE_NODE = $(hostname)</text>
+      <text x="10" y="28" class="font-mono" font-size="8.5" fill="#8B949E">Local Proxmox Node detection</text>
+      <rect x="210" y="8" width="32" height="13" rx="2" fill="#21262D" stroke="#388BFD" stroke-width="0.8" />
+      <text x="226" y="17" class="font-mono" font-size="7.5" fill="#58A6FF" text-anchor="middle">AUTO</text>
+    </g>
+
+    
+    <g transform="translate(10, 84)">
+      <rect x="0" y="0" width="250" height="42" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <text x="10" y="16" class="font-mono" font-size="9" font-weight="700" fill="#58A6FF">$TOKEN_FILE = /root/.pve_api_token</text>
+      <text x="10" y="28" class="font-mono" font-size="8.5" fill="#8B949E">API Credential Token ($API_TOKEN)</text>
+      <rect x="206" y="8" width="36" height="13" rx="2" fill="#21262D" stroke="#30363D" stroke-width="0.8" />
+      <text x="224" y="17" class="font-mono" font-size="7.5" fill="#8B949E" text-anchor="middle">FILE</text>
+    </g>
+
+    
+    <g transform="translate(10, 134)">
+      <rect x="0" y="0" width="250" height="106" rx="4" fill="#11161D" stroke="#30363D" stroke-width="1" />
+      <rect x="0" y="0" width="250" height="18" rx="4" fill="#161B22" />
+      <text x="10" y="13" class="font-mono" font-size="8.5" font-weight="700" fill="#8B949E">INTERACTIVE PROMPTS [read -p]</text>
+
+      
+      <g transform="translate(10, 24)">
+        <text x="0" y="12" class="font-mono" font-size="8.5" fill="#8B949E">1. Report Email:</text>
+        <rect x="100" y="2" width="132" height="15" rx="3" fill="#0D1117" stroke="#484F58" stroke-width="0.8" />
+        <text x="105" y="12" class="font-mono" font-size="8" fill="#FFFFFF" font-weight="bold">$EMAIL_RECEIVER</text>
+      </g>
+
+      
+      <g transform="translate(10, 44)">
+        <text x="0" y="12" class="font-mono" font-size="8.5" fill="#8B949E">2. Selected PBS:</text>
+        <rect x="100" y="2" width="132" height="15" rx="3" fill="#0D1117" stroke="#484F58" stroke-width="0.8" />
+        <text x="105" y="12" class="font-mono" font-size="8" fill="#3FB950" font-weight="bold">$SELECTED_STORAGE</text>
+      </g>
+
+      
+      <g transform="translate(10, 64)">
+        <text x="0" y="12" class="font-mono" font-size="8.5" fill="#8B949E">3. Target VM ID:</text>
+        <rect x="100" y="2" width="132" height="15" rx="3" fill="#0D1117" stroke="#484F58" stroke-width="0.8" />
+        <text x="105" y="12" class="font-mono" font-size="8" fill="#58A6FF" font-weight="bold">$VM_ID (e.g., 101)</text>
+      </g>
+
+      
+      <g transform="translate(10, 84)">
+        <text x="0" y="12" class="font-mono" font-size="8.5" fill="#8B949E">4. Snapshot (UTC):</text>
+        <rect x="100" y="2" width="132" height="15" rx="3" fill="#0D1117" stroke="#484F58" stroke-width="0.8" />
+        <text x="105" y="12" class="font-mono" font-size="7.5" fill="#D29922" font-weight="bold">$SELECTED_SNAP</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(10, 248)">
+      <rect x="0" y="0" width="250" height="42" rx="4" fill="#161B22" stroke="#D29922" stroke-width="1" />
+      <text x="10" y="16" class="font-mono" font-size="8.5" font-weight="700" fill="#D29922">IF [ ! -f $TOKEN_FILE ]</text>
+      <text x="10" y="30" class="font-mono" font-size="8" fill="#8B949E">Error notice &amp; exit 1 if token missing</text>
+      <rect x="206" y="6" width="36" height="14" rx="2" fill="#362203" stroke="#D29922" stroke-width="0.8" />
+      <text x="224" y="16" class="font-mono" font-size="7.5" fill="#D29922" font-weight="bold" text-anchor="middle">FAILSAFE</text>
+    </g>
+
+    
+    <g transform="translate(10, 298)">
+      <rect x="0" y="0" width="250" height="46" rx="4" fill="#161B22" stroke="#9E6A03" stroke-width="1" stroke-dasharray="3,2" />
+      <text x="10" y="16" class="font-mono" font-size="8.5" font-weight="700" fill="#D29922">CONFIRMATION: read -p "yes"</text>
+      <text x="10" y="28" class="font-mono" font-size="8" fill="#8B949E">Overwrite VM $VM_ID with $SELECTED_SNAP</text>
+      <text x="10" y="39" class="font-mono" font-size="7.5" fill="#F85149" font-weight="bold">[!] WARNING: Destructive Overwrite</text>
+    </g>
+  </g>
+
+  
+  <g id="col-pipeline" transform="translate(305, 56)">
+    
+    <rect x="0" y="0" width="370" height="354" rx="6" fill="#0D1117" fill-opacity="0.85" stroke="#21262D" stroke-width="1" />
+    <rect x="0" y="0" width="370" height="24" rx="6" fill="#161B22" />
+    <path d="M 0 24 L 370 24" stroke="#30363D" stroke-width="1" />
+    <text x="12" y="16" class="font-mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">02. EXECUTION PIPELINE / API &amp; RESTORE PROCESS</text>
+
+    
+    <g transform="translate(12, 34)">
+      <rect x="0" y="0" width="346" height="66" rx="6" fill="#161B22" stroke="#58A6FF" stroke-width="1.5" class="animated-glow" />
+      <rect x="0" y="0" width="346" height="16" rx="6" fill="#1F2937" />
+      <text x="10" y="12" class="font-mono" font-size="8" font-weight="700" fill="#58A6FF">STEP 1: FETCH PBS DATASTORES FROM PVE API</text>
+      <text x="10" y="30" class="font-mono" font-size="9" fill="#E6EDF0">curl -s -k -H "Authorization: PVEAPIToken=..." "$PVE_URL/storage"</text>
+      
+      
+      <g transform="translate(10, 40)">
+        <rect x="0" y="2" width="326" height="18" rx="3" fill="rgba(63, 185, 80, 0.12)" stroke="#3FB950" stroke-width="1" stroke-dasharray="4,2" />
+        <text x="8" y="14" class="font-mono" font-size="8" fill="#3FB950">| jq -r '.data[] | select(.type == "pbs") | .storage' → pbs_list[]</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(12, 114)">
+      <rect x="0" y="0" width="346" height="106" rx="6" fill="#161B22" stroke="#58A6FF" stroke-width="1.5" />
+      <rect x="0" y="0" width="346" height="16" rx="6" fill="#1F2937" />
+      <text x="10" y="12" class="font-mono" font-size="8" font-weight="700" fill="#58A6FF">STEP 2: FETCH SNAPSHOTS &amp; LOCAL TIME CONVERSION</text>
+      
+      
+      <text x="10" y="30" class="font-mono" font-size="8.5" fill="#8B949E">Query storage content for VM $VM_ID:</text>
+      <text x="10" y="42" class="font-mono" font-size="8.5" fill="#E6EDF0">curl ... "\(PVE_URL/nodes/\)PVE_NODE/storage/$SELECTED_STORAGE/content"</text>
+      
+      
+      <g transform="translate(10, 50)">
+        <rect x="0" y="0" width="326" height="22" rx="3" fill="rgba(63, 185, 80, 0.12)" stroke="#3FB950" stroke-width="1" stroke-dasharray="4,2" />
+        <text x="8" y="14" class="font-mono" font-size="7.5" fill="#3FB950">jq -r --arg vmid "\(VM_ID" '... select(.volid | contains("vm/"+\)vmid))'</text>
+      </g>
+      
+      
+      <g transform="translate(10, 78)">
+        <rect x="0" y="0" width="326" height="22" rx="3" fill="#121820" stroke="#D29922" stroke-width="1" />
+        <text x="8" y="14" class="font-mono" font-size="8" fill="#D29922">date -d "$utc_raw" +"%Y-%m-%d %I:%M:%S %p" (Caracas/Local)</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(12, 234)">
+      <rect x="0" y="0" width="346" height="56" rx="6" fill="#161B22" stroke="#3FB950" stroke-width="1.5" class="animated-success-glow" />
+      <rect x="0" y="0" width="346" height="16" rx="6" fill="rgba(63, 185, 80, 0.15)" />
+      <text x="10" y="12" class="font-mono" font-size="8" font-weight="700" fill="#3FB950">STEP 3: EXECUTE PROXMOX RESTORE ENGINE</text>
+      
+      
+      <rect x="10" y="24" width="326" height="24" rx="3" fill="#0D1117" stroke="#3FB950" stroke-width="1" />
+      <text x="16" y="40" class="font-mono" font-size="9" font-weight="700" fill="#FFFFFF">qmrestore "\(SELECTED_SNAP" "\)VM_ID" --force 1 --unique 0</text>
+    </g>
+
+    
+    <g transform="translate(12, 302)">
+      <rect x="0" y="0" width="346" height="42" rx="4" fill="#161B22" stroke="#D29922" stroke-width="1" />
+      <text x="10" y="16" class="font-mono" font-size="8.5" font-weight="700" fill="#D29922">IF qmrestore SUCCESS ?</text>
+      
+      
+      <g transform="translate(10, 22)">
+        <rect x="0" y="0" width="150" height="14" rx="2" fill="#132316" stroke="#3FB950" stroke-width="0.8" />
+        <text x="75" y="10" class="font-mono" font-size="7.5" fill="#3FB950" font-weight="bold" text-anchor="middle">[✓] STATUS="SUCCESS"</text>
+      </g>
+      <g transform="translate(176, 22)">
+        <rect x="0" y="0" width="150" height="14" rx="2" fill="#2C1518" stroke="#F85149" stroke-width="0.8" />
+        <text x="75" y="10" class="font-mono" font-size="7.5" fill="#F85149" font-weight="bold" text-anchor="middle">[✘] STATUS="FAILED"</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="col-outputs" transform="translate(690, 56)">
+    
+    <rect x="0" y="0" width="270" height="354" rx="6" fill="#0D1117" fill-opacity="0.75" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4" />
+    <rect x="0" y="0" width="270" height="24" rx="6" fill="#161B22" />
+    <path d="M 0 24 L 270 24" stroke="#30363D" stroke-width="1" />
+    <text x="12" y="16" class="font-mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">03. OUTPUTS &amp; FINAL RESULTS</text>
+
+    
+    <g transform="translate(10, 34)">
+      <rect x="0" y="0" width="250" height="136" rx="6" fill="#161B22" stroke="#58A6FF" stroke-width="1.5" />
+      <rect x="0" y="0" width="250" height="18" rx="6" fill="#1F2937" />
+      <text x="10" y="13" class="font-sans" font-size="8.5" font-weight="700" fill="#58A6FF">EMAIL REPORT [mail -s]</text>
+      
+      
+      <text x="10" y="32" class="font-mono" font-size="8" fill="#8B949E">Recipient: $EMAIL_RECEIVER</text>
+      <text x="10" y="44" class="font-mono" font-size="8" fill="#8B949E">Subject: Proxmox Restore $STATUS: VM $VM_ID</text>
+      
+      
+      <rect x="10" y="52" width="230" height="76" rx="3" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+      <text x="16" y="65" class="font-mono" font-size="7.5" fill="#3FB950" font-weight="700">Restore Report for VM $VM_ID</text>
+      <text x="16" y="77" class="font-mono" font-size="7" fill="#8B949E">Status: STATUS (ICON)</text>
+      <text x="16" y="87" class="font-mono" font-size="7" fill="#8B949E">Node: $PVE_NODE | Storage: $SELECTED_STORAGE</text>
+      <text x="16" y="97" class="font-mono" font-size="7" fill="#8B949E">Snapshot: $SELECTED_SNAP</text>
+      <text x="16" y="107" class="font-mono" font-size="7" fill="#8B949E">Start: $START_TIME</text>
+      <text x="16" y="117" class="font-mono" font-size="7" fill="#8B949E">Finish: $END_TIME</text>
+    </g>
+
+    
+    <g transform="translate(10, 182)">
+      <rect x="0" y="0" width="250" height="96" rx="4" fill="#090D13" stroke="#21262D" stroke-width="1" />
+      <rect x="0" y="0" width="250" height="16" rx="4" fill="#161B22" />
+      <circle cx="10" cy="8" r="3" fill="#F85149" />
+      <circle cx="20" cy="8" r="3" fill="#D29922" />
+      <circle cx="30" cy="8" r="3" fill="#3FB950" />
+      <text x="42" y="12" class="font-mono" font-size="8" fill="#8B949E">stdout / terminal log</text>
+
+      <text x="10" y="30" class="font-mono" font-size="7.5" fill="#8B949E">Sending email report to admin...</text>
+      <text x="10" y="42" class="font-mono" font-size="7.5" fill="#3FB950" font-weight="bold">[✓] Restore SUCCESS. Summary sent.</text>
+      <text x="10" y="54" class="font-mono" font-size="7.5" fill="#8B949E">-----------------------------------</text>
+      <text x="10" y="66" class="font-mono" font-size="7.5" fill="#8B949E">Exit code: 0 (qmrestore OK)</text>
+      <text x="10" y="78" class="font-mono" font-size="7.5" fill="#D29922">[!] If cancelled: Operation cancelled.</text>
+      <text x="10" y="88" class="font-mono" font-size="7.5" fill="#F85149">[✘] Error logic: Exit 1 on API failure</text>
+    </g>
+
+    
+    <g transform="translate(10, 290)">
+      <rect x="0" y="0" width="250" height="54" rx="4" fill="#121820" stroke="#3FB950" stroke-width="1" />
+      <rect x="0" y="0" width="250" height="16" rx="4" fill="#142316" />
+      <text x="10" y="12" class="font-mono" font-size="8.5" font-weight="700" fill="#3FB950">EXECUTION OUTCOME</text>
+      <text x="10" y="32" class="font-sans" font-size="9" fill="#FFFFFF">Status: <tspan fill="#3FB950" font-weight="700">SUCCESS [Exit 0]</tspan></text>
+      <text x="10" y="44" class="font-mono" font-size="7.5" fill="#8B949E">VM $VM_ID Overwritten &amp; Verified</text>
+    </g>
+  </g>
+
+  
+  <g id="flow-connections">
+    
+    <path d="M 270 98 L 290 98 L 290 108 L 317 108" fill="none" stroke="#484F58" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+    
+    
+    <path d="M 270 174 L 295 174 L 295 145 L 317 145" fill="none" stroke="#484F58" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+    <path d="M 270 200 L 305 200 L 305 210 L 317 210" fill="none" stroke="#484F58" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+
+    
+    <line x1="487" y1="156" x2="487" y2="170" stroke="#58A6FF" stroke-width="1.5" class="flow-line" marker-end="url(#arrow-blue)" />
+
+    
+    <line x1="487" y1="276" x2="487" y2="290" stroke="#58A6FF" stroke-width="1.5" class="flow-line" marker-end="url(#arrow-blue)" />
+
+    
+    <line x1="487" y1="346" x2="487" y2="358" stroke="#3FB950" stroke-width="1.5" class="flow-line-fast" marker-end="url(#arrow-green)" />
+
+    
+    <path d="M 663 380 L 680 380 L 680 156 L 698 156" fill="none" stroke="#58A6FF" stroke-width="1.5" class="flow-line" marker-end="url(#arrow-blue)" />
+    <path d="M 663 392 L 685 392 L 685 284 L 698 284" fill="none" stroke="#3FB950" stroke-width="1.5" class="flow-line-fast" marker-end="url(#arrow-green)" />
+    <path d="M 663 398 L 690 398 L 690 384 L 698 384" fill="none" stroke="#3FB950" stroke-width="1.5" marker-end="url(#arrow-green)" />
+
+    
+    <circle r="3.5" fill="#58A6FF">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M 270 98 L 290 98 L 290 108 L 317 108" />
+    </circle>
+    <circle r="3.5" fill="#3FB950">
+      <animateMotion dur="3.5s" repeatCount="indefinite" path="M 487 156 L 487 276" />
+    </circle>
+    <circle r="3.5" fill="#58A6FF">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M 663 380 L 680 380 L 680 156 L 698 156" />
+    </circle>
+  </g>
+
+  
+  <g id="control-flow-details">
+    
+    <path d="M 135 346 L 135 354 L 115 354" fill="none" stroke="#D29922" stroke-width="1" stroke-dasharray="3,3" class="cond-dash" />
+    
+    <path d="M 260 380 L 317 380" fill="none" stroke="#D29922" stroke-width="1.2" stroke-dasharray="3,2" />
+  </g>
+
+  
+  <g id="footer" transform="translate(20, 422)">
+    <line x1="0" y1="0" x2="940" y2="0" stroke="#21262D" stroke-width="1" />
+    
+    
+    <g transform="translate(0, 10)">
+      <rect x="0" y="0" width="220" height="22" rx="3" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <circle cx="12" cy="11" r="3.5" fill="#8B949E" />
+      <text x="24" y="14" class="font-mono" font-size="8.5" fill="#8B949E">1. INIT &amp; AUTH [Token Check]</text>
+    </g>
+
+    
+    <g transform="translate(240, 10)">
+      <rect x="0" y="0" width="220" height="22" rx="3" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <circle cx="12" cy="11" r="3.5" fill="#8B949E" />
+      <text x="24" y="14" class="font-mono" font-size="8.5" fill="#8B949E">2. PVE API DISCOVERY [PBS &amp; Snaps]</text>
+    </g>
+
+    
+    <g transform="translate(480, 10)">
+      <rect x="0" y="0" width="220" height="22" rx="3" fill="#161B22" stroke="#30363D" stroke-width="1" />
+      <circle cx="12" cy="11" r="3.5" fill="#8B949E" />
+      <text x="24" y="14" class="font-mono" font-size="8.5" fill="#8B949E">3. RESTORE ENGINE [qmrestore]</text>
+    </g>
+
+    
+    <g transform="translate(720, 10)">
+      <rect x="0" y="0" width="220" height="22" rx="3" fill="#111B27" stroke="#58A6FF" stroke-width="1.2" class="active-bar" />
+      <circle cx="12" cy="11" r="4" fill="#58A6FF" class="blinker" />
+      <text x="24" y="14" class="font-mono" font-size="8.5" font-weight="bold" fill="#58A6FF">4. NOTIFICATION &amp; EXIT [mail]</text>
+    </g>
+  </g>
+</svg>
