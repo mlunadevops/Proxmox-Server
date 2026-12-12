@@ -37,7 +37,7 @@ Recovering (restoring) a VM involves rebuilding its virtual disks and configurat
 Before deploying and executing the script on any new Proxmox VE server, ensure the following requirements are met:
 1. **Proxmox VE Connected to PBS:** The PVE node must have the Proxmox Backup Server storage added to its configuration.
 2. **Dependency Installation (`jq`):** The JSON processor must be present on the base operating system.
-3. **Proxmox API Token:** An authentication token with administrator privileges is required to interact with the local API without needing plain-text passwords.
+3. **Proxmox API Token:** A token with administrator privileges is required to interact with the local API without needing **plain-text passwords**.
 
 ## 3. Implementation and Deployment Steps
 Follow these steps on any new Proxmox VE server to make the restoration script fully operational:
