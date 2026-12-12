@@ -9,9 +9,7 @@
 
 Correr el siguiente script:
 
-```text
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbs.sh)"
-```
+
 
 **Nota:** En la carpeta del pve donde se va a restituir la VM debe estar el token en el archivo  **/root/.pve_api_token**, para que puede funcionar
 
@@ -77,18 +75,10 @@ echo 'root@pam!restore-script=YOUR_SECRET_HERE' > /root/.pve_api_token
 chmod 600 /root/.pve_api_token
 ```
 
-### Step 4: Create and Host the Script
-Create a directory for your administration tools and save the script:
+### Step 4: RUN the Script on PVE:
 
 ```text
-mkdir -p /root/scripts/restorefrompbs
-nano /root/scripts/restorefrompbs/restorefrompbs.sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbs.sh)"
 ```
-Paste the script code, save it, and grant it execution permissions:
-
-```text
-chmod +x /root/scripts/restorefrompbs/restorefrompbs.sh
-```
---------------------------
 
 
