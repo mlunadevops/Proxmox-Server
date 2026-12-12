@@ -84,7 +84,9 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Serv
 
 ### Step 5: RUN the Script on PVE (Opcional):
 
-![RESTORE FROM PBS CLUSTER](images/restorefrompbs.svg)
+![RESTORE FROM PBS CLUSTER](images/restorefrompbsconvmedestino.svg)
+
+
 
 ```text
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbsconvmedestino.sh)"
