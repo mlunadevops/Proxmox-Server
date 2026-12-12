@@ -7,6 +7,11 @@
 
 [Proxmox Backup Server](https://www.proxmox.com/en/downloads/proxmox-backup-server)
 
+```text
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbs.sh)"
+```
+
+
 ## 1. Introduction and Theoretical Framework
 
 ### Proxmox Backup Server (PBS):
@@ -81,4 +86,5 @@ Paste the script code, save it, and grant it execution permissions:
 chmod +x /root/scripts/restorefrompbs/restorefrompbs.sh
 ```
 --------------------------
+
 
