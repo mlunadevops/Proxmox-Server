@@ -68,7 +68,7 @@ Create the token file in the path expected by the script and assign restrictive 
 ```text
 echo 'root@pam!restore-script=YOUR_SECRET_HERE' > /root/.pve_api_token
 ```
-*(Replace `YOUR_SECRET_HERE` with the actual secret obtained in Step 2).*
+*(Replace **`YOUR_SECRET_HERE`** with the actual secret obtained in Step 2).*
 
 ```text
 chmod 600 /root/.pve_api_token
@@ -86,5 +86,5 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Serv
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbsconvmedestino.sh)"
 ```
 
-**Note:** In the PVE folder where the VM is to be restored, the token must be in the file /root/.pve_api_token for it to work.
+**Note:** In the PVE folder where the VM is to be restored, the token must be in the file **/root/.pve_api_token** for it to work.
 
