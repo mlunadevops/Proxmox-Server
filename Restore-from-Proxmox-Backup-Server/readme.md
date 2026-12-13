@@ -79,8 +79,11 @@ chmod 600 /root/.pve_api_token
 ![RESTORE FROM PBS](images/restorefrompbs.svg)
 
 ```text
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/restorefrompbs.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/scripts/restorefrompbs.sh)"
 ```
+
+
+
 
 ### Step 5: RUN the Script on PVE (Opcional):
 
