@@ -38,16 +38,7 @@ Before deploying and executing the script on any new Proxmox VE server, ensure t
 ## 3. Implementation and Deployment Steps
 Follow these steps on any new Proxmox VE server to make the restoration script fully operational:
 
-### Step 1: Install the `jq` Dependency
-Run the following command in the terminal to install the JSON processor:
-
-**JQ Tool (pve shell)**
-
-```text
-apt update && apt install -y jq
-```
-
-### Step 2: Create the API Token in Proxmox VE
+### Step 3.1: Create the API Token in Proxmox VE
 To allow the script to communicate with the Proxmox API automatically:
 1. Access the Proxmox VE web interface.
 2. Navigate to **Datacenter** > **Permissions** > **API Tokens** > **Add**.
@@ -62,7 +53,7 @@ To allow the script to communicate with the Proxmox API automatically:
      
 4. Copy the generated **Secret** value (it is only shown once).
 
-### Step 3: Configure the Credentials File on the Node
+### Step 4: Configure the Credentials File on the Node
 Create the token file in the path expected by the script and assign restrictive security permissions:
 
 ```text
@@ -74,7 +65,7 @@ echo 'root@pam!restore-script=YOUR_SECRET_HERE' > /root/.pve_api_token
 chmod 600 /root/.pve_api_token
 ```
 
-### Step 4: RUN the Script on PVE:
+### Step 5: RUN the Script on PVE:
 
 ![RESTORE FROM PBS](images/restorefrompbs.svg)
 
@@ -82,13 +73,9 @@ chmod 600 /root/.pve_api_token
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mlunadevops/Proxmox-Server/refs/heads/main/Restore-from-Proxmox-Backup-Server/scripts/restorefrompbs.sh)"
 ```
 
-
-
-
-### Step 5: RUN the Script on PVE (Opcional):
+### Step 6: RUN the Script on PVE (Opcional):
 
 ![RESTORE FROM PBS CLUSTER](images/restorefrompbsconvmedestino.svg)
-
 
 
 ```text
