@@ -23,10 +23,6 @@ Recovering (restoring) a VM involves rebuilding its virtual disks and configurat
 
 **3.** Discover and concurrently download missing data chunks from the PBS repository to write them to the target disks.
 
-### The `jq` Tool
-
-`jq` is a lightweight and flexible command-line JSON processor. In the context of this script, it is indispensable because the Proxmox VE REST API responds exclusively in **JSON** format. 
-
 ---
 
 ## 2. Prerequisites
